@@ -1,0 +1,16 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.kvit.efcpm.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "CpmBatchedRendererMixin",
+    "CpmScaleMixin",
+    "EpicFirstPersonMixin",
+    "EpicPreparedModelMixin",
+    "EpicSkinnedMeshMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

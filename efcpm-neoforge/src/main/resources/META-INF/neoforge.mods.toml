@@ -1,0 +1,42 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="efcpm"
+version="1.1.0"
+displayName="Epic Fight x Custom Player Models Fix"
+authors="kvit"
+description='''Совместимость Custom Player Models и Epic Fight: модель CPM отображается и следует анимациям Epic Fight (от третьего и первого лица).
+Порт на Minecraft 1.21.1 / NeoForge. Исходная версия для 1.20.1 Forge: Gian.'''
+
+[[mixins]]
+config="efcpm.mixins.json"
+
+[[dependencies.efcpm]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.efcpm]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.efcpm]]
+modId="epicfight"
+type="required"
+versionRange="[21.17.3,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.efcpm]]
+modId="cpm"
+type="required"
+versionRange="[0.6.27,)"
+ordering="AFTER"
+side="CLIENT"
