@@ -186,7 +186,7 @@ public final class CpmEpicFight {
             }
             PlayerModel<AbstractClientPlayer> model = renderer.getModel();
             CustomPlayerModelsClient cpm = CustomPlayerModelsClient.INSTANCE;
-            boolean alreadyPrepared = model.head instanceof (Object) model.head instanceof redirect
+            boolean alreadyPrepared = (Object) model.head instanceof ModelRenderManager.RedirectRenderer redirect
                     && redirect.getHolder().def != null;
             if (!alreadyPrepared) {
                 cpm.playerRenderPre(player, buffer, model);
