@@ -186,7 +186,7 @@ public final class CpmEpicFight {
             }
             PlayerModel<AbstractClientPlayer> model = renderer.getModel();
             CustomPlayerModelsClient cpm = CustomPlayerModelsClient.INSTANCE;
-            boolean alreadyPrepared = model.head instanceof ModelRenderManager.RedirectRenderer redirect
+            boolean alreadyPrepared = model.head instanceof (Object) model.head instanceof redirect
                     && redirect.getHolder().def != null;
             if (!alreadyPrepared) {
                 cpm.playerRenderPre(player, buffer, model);
@@ -206,7 +206,7 @@ public final class CpmEpicFight {
                             model.rightLeg, model.rightPants, model.leftLeg, model.leftPants};
                     for (ModelPart part : parts) {
                         saved.put(part, PartState.capture(part));
-                        if (part instanceof ModelRenderManager.RedirectRenderer r && r.getParent() instanceof ModelPart parent) {
+                        if ((Object) part instanceof ModelRenderManager.RedirectRenderer r && r.getParent() instanceof ModelPart parent) {
                             saved.putIfAbsent(parent, PartState.capture(parent));
                         }
                         part.resetPose();
@@ -249,13 +249,13 @@ public final class CpmEpicFight {
                     try {
                         poseStack.translate(0.0D, 1.5D, 0.0D);
                         poseStack.scale(-1.0F, -1.0F, 1.0F);
-                        if (model.head instanceof ModelRenderManager.RedirectRenderer r) {
+                        if ((Object) model.head instanceof ModelRenderManager.RedirectRenderer r) {
                             r.getHolder().preRenderSetup = false;
                         }
                         RenderType renderType = RenderType.entityTranslucent(renderer.getTextureLocation(player));
                         float alpha = !firstPerson && player.isInvisible() ? 0.15F : 1.0F;
                         model.renderToBuffer(poseStack, buffer.getBuffer(renderType), light, overlay, argb(alpha, 1.0F, 1.0F, 1.0F));
-                        if (model.head instanceof ModelRenderManager.RedirectRenderer r) {
+                        if ((Object) model.head instanceof ModelRenderManager.RedirectRenderer r) {
                             r.getHolder().flushBatch();
                         }
                         rendered = true;
@@ -343,7 +343,7 @@ public final class CpmEpicFight {
     /** Смещение корневого элемента модели CPM относительно стандартной части (в блоках). */
     private static Vector3f rootOffset(ModelPart part) {
         try {
-            if (!(part instanceof ModelRenderManager.RedirectRenderer redirect)) {
+            if (!((Object) part instanceof ModelRenderManager.RedirectRenderer redirect)) {
                 return new Vector3f();
             }
             ModelDefinition def = redirect.getHolder().def;
